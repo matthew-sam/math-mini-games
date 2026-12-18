@@ -1,0 +1,770 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integer Runner — Final Edition</title><style>*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#fff;font:14px system-ui;overflow:hidden}.layout{height:100dvh;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px}.stage{height:100%;min-width:0;display:flex;align-items:center}canvas{max-width:100%;max-height:100%;object-fit:contain}aside{width:260px;flex-shrink:0;max-height:100%;overflow:auto;background:#182338;padding:14px;border-radius:10px}button,select{background:#334155;color:white;border:1px solid #64748b;border-radius:6px;padding:8px;cursor:pointer}button.active{background:#0e7490}h1{margin:0 0 12px;font-size:22px}#target{font-size:36px;font-weight:800;text-align:center;color:#a5f3fc}#challenge{text-align:center;font-weight:bold}#status{min-height:50px;color:#cbd5e1}.speedSelect{display:flex;gap:4px;margin:8px 0}#count{line-height:1.6;margin:10px 0}#boostLabel{color:#a5f3fc} @media(max-width:700px){aside{width:175px;padding:8px}h1{font-size:18px}#target{font-size:26px}}.stage{position:relative;height:auto;max-height:100%;width:min(calc((100dvh - 20px)*820/690),calc(100vw - 292px));aspect-ratio:820/690}.stage canvas{width:100%;height:100%}.hud{position:absolute;inset:0;pointer-events:none;container-type:inline-size}.hud>div{position:absolute}.hud #challenge{top:2%;left:29%;width:42%;font-size:2.1cqw;color:#e0f2fe}.hud #target{top:6%;left:29%;width:42%;font-size:5.8cqw;background:#0b1220d9;border:1px solid #67e8f9;border-radius:9px;padding:4px}.hud #status{top:17%;left:25%;width:50%;min-height:0;text-align:center;font-size:1.9cqw;color:white;text-shadow:0 1px 4px black;background:#0b1220b0;border-radius:5px}.hud #count{right:2%;top:2%;margin:0;text-align:right;font-size:2cqw;white-space:pre-line;background:#0b1220b0;padding:6px;border-radius:6px}.hud #boostLabel{left:2%;top:2%;width:23%;font-size:1.8cqw;background:#0b1220b0;padding:6px;border-radius:6px}.hud>div:nth-child(n+6){display:none}aside label{display:block;margin:12px 0}aside input[type=range]{width:100%;display:block} @media(max-width:700px){.stage{width:min(calc((100dvh - 20px)*820/690),calc(100vw - 205px))}}.hud #challenge{top:7%;left:30%;width:40%;font-size:1.9cqw;background:#0b1220d9;border-radius:7px;padding:5px}.hud #target{top:12%;left:35%;width:30%;min-height:10cqw;display:grid;place-items:center;font-size:5.5cqw}.hud #status{top:25%;left:23%;width:54%}.hud #upcoming{display:block;top:15%;left:2%;width:25%;background:#101a30ed;border:2px solid #c4b5fd;border-radius:10px;text-align:center;padding:8px;box-shadow:0 4px 15px #0007}.hud #upcoming[hidden],.hud #answerFeedback[hidden]{display:none}.hud #upcoming small{font-size:1.6cqw;color:#ddd6fe;font-weight:700}.hud #nextOperation{font-size:4.7cqw;font-weight:900;line-height:1.3}.hud #nextCountdown{font-size:1.7cqw;color:#ddd6fe}.hud #answerFeedback{display:block;top:30%;left:22%;width:56%;text-align:center;padding:10px;border:3px solid;border-radius:12px;box-shadow:0 6px 24px #0009;font-size:2.4cqw;font-weight:700}.hud #answerFeedback.good{background:#064e3bf5;border-color:#4ade80;color:#dcfce7}.hud #answerFeedback.bad{background:#7f1d1df5;border-color:#f87171;color:#fee2e2}.hud #feedbackTitle{font-size:4.3cqw;font-weight:900}.hud #feedbackEquation{font-size:3.4cqw;margin:4px 0}.hud #answerFeedback{top:7%;left:30%;width:40%;padding:6px;font-size:1.8cqw;border-width:2px;z-index:2}.hud #feedbackTitle{font-size:2.7cqw}.hud #feedbackEquation{font-size:2.8cqw;margin:2px 0}.hud.show-feedback #challenge,.hud.show-feedback #target,.hud.show-feedback #status{visibility:hidden}.layout{padding:0;background:radial-gradient(ellipse,#25384b,#080e19)}.stage{width:min(100vw,calc(100dvh * 820 / 690));height:auto;max-height:100dvh;overflow:hidden}.hud #target{left:30%;width:40%;font-size:4.3cqw;min-height:8cqw}.hud #status{top:23%;font-size:1.7cqw}.hud #count{font-weight:800;background:#101a30dc;border:1px solid #ffffff30}.hud #restart{position:absolute;right:2%;bottom:2%;pointer-events:auto;background:#101a30d9;font-weight:700;font-size:1.7cqw;padding:7px 12px}.hud #controls{display:block;bottom:2%;left:2%;font-size:1.5cqw;color:#fff;background:#101a30b0;padding:5px 8px;border-radius:6px}#shopButton{position:absolute;right:17%;bottom:2%;pointer-events:auto;font-size:1.7cqw;background:#101a30}#shop{position:absolute;inset:12% 16%;z-index:10;background:#101a30f5;border:2px solid #67e8f9;border-radius:14px;padding:20px;overflow:auto;box-shadow:0 0 0 100vmax #0008}#shop[hidden]{display:none}#shopItems>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #475569}button:disabled{opacity:.45;cursor:default}#startMenu{position:absolute;inset:0;z-index:9;background:#081322a8;display:grid;place-items:center;text-align:center}#startMenu[hidden]{display:none}#startMenu .menuCard{background:#101a30ed;border:2px solid #67e8f9;border-radius:18px;padding:24px 36px;width:min(85%,360px);box-shadow:0 12px 40px #0008}#startMenu h1{font-size:30px}#startMenu p{white-space:pre-line;line-height:1.7}#startRun{background:#0e7490;font-size:20px;font-weight:800;width:100%;padding:14px;margin:8px 0}#menuShop{width:100%}</style></head><body><main class="layout"><div class="stage"><canvas id="game" width="820" height="690"></canvas><div class="hud"><div id="challenge"></div><div id="target"></div><div id="status"></div><div id="count"></div><div id="boostLabel"></div><div id="upcoming" hidden><small>NEXT INTEGER</small><div id="nextOperation"></div><div id="nextCountdown"></div></div><div id="answerFeedback" hidden role="status"><div id="feedbackTitle"></div><div id="feedbackEquation"></div><div id="feedbackDetail"></div></div><div>Rocket <b id="timer-rocket">—</b><div style="height:4px;background:#334155"><div id="bar-rocket" style="height:4px;background:#67e8f9"></div></div></div><div>Board <b id="timer-board">—</b><div style="height:4px;background:#334155"><div id="bar-board" style="height:4px;background:#67e8f9"></div></div></div><div>Shoes <b id="timer-shoes">—</b><div style="height:4px;background:#334155"><div id="bar-shoes" style="height:4px;background:#67e8f9"></div></div></div><button id="shopButton">Upgrades</button><button id="restart" aria-label="Restart run">↻ Restart</button><div id="controls">← → Move · ↑ / Space Jump</div></div><section id="startMenu" hidden><div class="menuCard"><h1 id="menuTitle">Integer Runner</h1><p id="menuStats"></p><button id="startRun">Click to Start</button><button id="menuShop">Upgrades</button><p>← → Move · ↑ / Space Jump</p></div></section><section id="shop" hidden><h1>Power-up upgrades</h1><p id="wallet"></p><div id="shopItems"></div><p>Each upgrade adds 1 second of power-up time.</p><button id="closeShop">Resume run</button></section></div></main><script>(() => {
+  'use strict';
+  const canvas = document.querySelector('#game');
+  const ctx = canvas.getContext('2d');
+  const status = document.querySelector('#status');
+  const count = document.querySelector('#count');
+let pace=1, integerGap=5, previewTime=4, boxDelay=3, adaptive=false, adjustment=0, streak=0, correctIn=1;
+let feedbackUntil=0;
+let challenge=null, attemptLimit=3, nextInteger=0, integerSerial=0;
+const signed=n=>n<0?'−'+Math.abs(n):String(n);
+const names={rocket:'Rocket',board:'Speed board',shoes:'Super jump'};
+const objectives=[{label:'Positive',test:n=>n>0},{label:'Negative',test:n=>n<0},{label:'Zero',test:n=>n===0},{label:'Over 10',test:n=>n>10},{label:'Under −10',test:n=>n< -10}];
+function openBox(){
+ if(challenge)return;
+ const goal=objectives[rand(0,objectives.length-1)];
+ const starts=Array.from({length:21},(_,i)=>i-10).filter(n=>!goal.test(n)&&Array.from({length:20},(_,i)=>i<10?i-10:i-9).some(d=>goal.test(n+d)));
+ const start=starts[rand(0,starts.length-1)];
+ challenge={start,goal,kind:'rocket',tries:attemptLimit};
+ nextInteger=performance.now()+boxDelay*1000;integerSerial=0;correctIn=rand(1,3);for(const p of powerups)if(p.kind==='box')p.used=true;
+ setStatus('Collect an operation that reaches the target.');updateDisplay();
+}
+function showAnswer(good,equation,detail,now){
+ const el=document.querySelector('#answerFeedback');el.className=good?'good':'bad';el.hidden=false;document.querySelector('.hud').classList.add('show-feedback');
+ document.querySelector('#feedbackTitle').textContent=good?'✓ CORRECT!':'✕ NOT QUITE';
+ document.querySelector('#feedbackEquation').textContent=equation;
+ document.querySelector('#feedbackDetail').textContent=detail;feedbackUntil=now+3200;
+}
+function updateMathOverlay(now){
+ const p=powerups.find(p=>p.kind==='integer'&&!p.used&&p.distance>0);
+ const el=document.querySelector('#upcoming');el.hidden=!p||!challenge;
+ if(p&&challenge){document.querySelector('#nextOperation').textContent=p.label;document.querySelector('#nextCountdown').textContent=now<p.previewUntil?'Incoming in '+Math.ceil((p.previewUntil-now)/1000)+'s':p.entered?'On the track':'Entering track';}
+ if(now>=feedbackUntil){document.querySelector('#answerFeedback').hidden=true;document.querySelector('.hud').classList.remove('show-feedback');}
+}
+function collectInteger(p,now){
+ if(!challenge)return;
+ const c=challenge, result=c.start+p.delta;
+ const feedback=`${signed(c.start)} ${p.label} = ${signed(result)}`;
+ if(c.goal.test(result)){if(adaptive)adjustment=Math.max(-2,adjustment-.5);challenge=null;runWins++;wins++;const reward='rocket';activateBoost(reward,now);setStatus(names[reward]+' unlocked!');showAnswer(true,feedback,names[reward]+' activated!',now);}
+ else {if(adaptive)adjustment=Math.min(5,adjustment+1);streak=0;c.tries--;if(!c.tries){challenge=null;setStatus(feedback+' — item lost. Needed '+c.goal.label+'.');}else setStatus('Try again!');showAnswer(false,feedback,'Target: '+c.goal.label+' · '+(c.tries?c.tries+' attempts left':'Item lost'),now);}
+ updateDisplay();
+}
+function spawnInteger(){
+ if(!challenge||performance.now()<nextInteger||powerups.some(p=>p.kind==='integer'&&!p.used&&p.distance>0))return;
+ const d=rand(4200,4900), lanes=shuffle([0,1,2]).filter(i=>!laneOccupied(i,d)&&!powerups.some(p=>p.lane===i&&Math.abs(p.distance-d)<650));
+ if(!lanes.length)return;
+ const options=Array.from({length:20},(_,i)=>i<10?i-10:i-9);
+ const good=options.filter(n=>challenge.goal.test(challenge.start+n));
+ const bad=options.filter(n=>!challenge.goal.test(challenge.start+n));
+ const valid=--correctIn<=0||!bad.length;
+ if(valid)correctIn=rand(1,3);
+ const pool=valid?good:bad;const n=pool[rand(0,pool.length-1)];
+ const subtract=Math.random()<.5, operand=subtract?-n:n;
+ const label=subtract?'− '+(operand<0?'('+signed(operand)+')':operand):'+ '+(operand<0?'('+signed(operand)+')':operand);
+ powerups.push({distance:d,lane:lanes[0],kind:'integer',delta:n,label,used:false,elevation:0,previewUntil:performance.now()+1000*Math.max(1,previewTime+(adaptive?adjustment:0))});
+}
+  const W = 820, H = 690;
+  const LANES = 3, HORIZON = 250, ROAD_BOTTOM = 615, PLAYER_Y = 555;
+  // World distances move quickly; nonlinear projection keeps far objects in view longer.
+  const BASE_SPEED=36, ROCKET_SPEED=72, BOARD_SPEED=48;
+  const DENSITY_SPACING=[2950,2200,1500], FIRST_ROW_DISTANCE=4400;
+  let density=2, laneStyle='flip';
+  const rowSpacing=()=>DENSITY_SPACING[density-1];
+  // Speed 5 travels ~1440 world units/second. 4300 units = about 3 seconds of approach.
+  const SPAWN_DISTANCE=6500, VISIBLE_DISTANCE=SPAWN_DISTANCE, EXIT_DISTANCE=-850;
+  const CAMERA_DEPTH = 1100, CAMERA_POWER = 1.28, COIN_RADIUS = 11;
+  const COLORS = {x:'#a78bfa',positive:'#34d399',negative:'#fb7185',obstacle:'#facc15',road:'#1b2b40',coin:'#fbbf24'};
+  const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+  const shuffle = a => {for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  // d=0 is the player's collision line. Objects farther away approach the horizon.
+  function projectedDepth(distance){
+    return Math.pow(CAMERA_DEPTH/(CAMERA_DEPTH+Math.max(-CAMERA_DEPTH*.45,distance)),CAMERA_POWER);
+  }
+  // Map the world spawn distance EXACTLY to the horizon. Previously the finite
+  // far distance projected well below the horizon, causing a floating road.
+  const FAR_DEPTH = projectedDepth(SPAWN_DISTANCE);
+  function baseProjectY(distance){
+    const proportion=(projectedDepth(distance)-FAR_DEPTH)/(1-FAR_DEPTH);
+    return HORIZON+(PLAYER_Y-HORIZON)*proportion;
+  }
+  // Rolling crest: the road rises steeply in the distance and then levels
+  // toward the horizon. Monotonic projection preserves lane width and avoids
+  // the old horizontal seam caused by the hill turning back on itself.
+  function projectY(distance){
+    const t=clamp(distance/SPAWN_DISTANCE,0,1);
+    const rollingRise=51*Math.sin(Math.PI*t*.82)**2 * (1-t);
+    return baseProjectY(distance)-rollingRise;
+  }
+  let scroll=0;
+  // A camera tangent to the inside of a broad counterclockwise circular track.
+  // Every visible road element, lane marker, hazard, gate, and coin is placed
+  // from this SAME projected centerline. No independent cosmetic sideways sway.
+  // World distance is measured in game units; the circle has a fixed radius.
+  const TURN_RADIUS=5700;
+  const TURN_STRENGTH=2150;
+  const PLAYER_UNIT=94; // reference world height at the player line
+  const NEAR_ROAD_WIDTH=W*.70; // space independent grind rails farther apart
+  const SOLID_BLOCK_LENGTH=1500; // one consistent world-space length at every speed
+  function distanceForY(y){
+    // The rolling road is no longer an algebraically invertible straight
+    // projection; binary search keeps lane lines attached to raised ground.
+    let near=-480,far=SPAWN_DISTANCE;
+    for(let i=0;i<17;i++){
+      const mid=(near+far)*.5;
+      if(projectY(mid)>y)near=mid;else far=mid;
+    }
+    return (near+far)*.5;
+  }
+  function roadAt(distance){
+    const depth=projectedDepth(distance);
+    const theta=clamp(distance/TURN_RADIUS,0,Math.PI*.48);
+    const lateral=-TURN_STRENGTH*(1-Math.cos(theta));
+    const center=W/2+lateral*depth;
+    const width=NEAR_ROAD_WIDTH*depth;
+    return {left:center-width/2,width,depth,center,y:projectY(distance)};
+  }
+  function roadBounds(y){
+    return roadAt(distanceForY(y));
+  }
+  function laneCenter(which,y=PLAYER_Y){const r=roadBounds(y);return r.left+(which+.5)*r.width/LANES;}
+  let lane=1,playerX=laneCenter(lane),rows=[],coins=[];
+  // Camera has a real lateral world-space position. Objects at distance d
+  // shift by cameraWorldX * projectedDepth(d), not by a flat screen offset.
+  // This makes the selected rail lie directly ahead of the character while
+  // the other two rails move to its left/right and still converge in depth.
+  // Camera's view direction remains parallel to the road's local tangent:
+  // no yaw, pivot, rotational follow, or extra camera lag.
+  let cameraWorldX=0;
+  function cameraRail(d){
+    const r=roadAt(d);
+    const shift=cameraWorldX*r.depth;
+    return {...r,center:r.center-shift,left:r.left-shift};
+  }
+  const LANE_HOP_DURATION=235;
+  const FLIP_DURATION=350;
+  let hopStart=-Infinity, hopOriginX=playerX, hopDestinationX=playerX, hopActive=false;
+  let hopLift=0, hopRotation=0;
+  function roofAt(which){
+    // The collision line crosses a rooftop when its near face has passed us
+    // but the rear is still in front. Adjacent roof lanes can form a bridge.
+    return rows.find(row=>row.slots[which]?.kind==='block' &&
+      row.distance<=0 && row.distance+SOLID_BLOCK_LENGTH>=0);
+  }
+  function canTransferTo(which,now){
+    if(baseElevation<PLATFORM_HEIGHT-48 || boosts.rocket>now)return true;
+    // Roof-to-roof transfers are allowed; never move sideways into empty air
+    // or rise magically from a lower rail onto a rooftop.
+    return !!roofAt(which);
+  }
+  function changeLane(direction){
+    const target=clamp(lane+direction,0,LANES-1);
+    if(target===lane)return;
+    const now=performance.now();
+    if(!canTransferTo(target,now)){
+      setStatus('Upper level: transfer to an adjacent rooftop, or ride to the end to drop.');
+      return;
+    }
+    lane=target;
+    hopOriginX=playerX;
+    hopDestinationX=laneCenter(lane);
+    hopStart=now;
+    hopActive=true;
+  }
+  let nextSpawnDistance=FIRST_ROW_DISTANCE;
+  const PLAYER_HEIGHT=94, PLATFORM_HEIGHT=PLAYER_HEIGHT*1.85, RAMP_LENGTH=950;
+  const JUMP_DURATION=650, JUMP_HEIGHT=115;
+  const SHOES_JUMP_HEIGHT=305; // only powered jumps can reach a roof without a ramp
+  const BOOST_MS={rocket:3500,board:5500,shoes:7000};
+  let profile={coins:0,levels:{rocket:0,board:0,shoes:0}},shopOpen=false,pausedAt=0;
+  try{const saved=JSON.parse(localStorage.getItem('integerRunnerUpgradesV1'));if(saved&&Number.isFinite(saved.coins)&&saved.levels){profile.coins=Math.max(0,Math.floor(saved.coins));for(const k of Object.keys(profile.levels))profile.levels[k]=Math.max(0,Math.min(5,Math.floor(saved.levels[k])||0));}}catch(e){}
+  function saveProfile(){try{localStorage.setItem('integerRunnerUpgradesV1',JSON.stringify(profile));}catch(e){}}
+  const duration=k=>BOOST_MS[k]+profile.levels[k]*1000;
+  function renderShop(){document.querySelector('#wallet').textContent='Bank: '+profile.coins+' coins';const list=document.querySelector('#shopItems');list.replaceChildren();for(const k of Object.keys(profile.levels)){const level=profile.levels[k],cost=50*(level+1);const row=document.createElement('div'),label=document.createElement('span'),btn=document.createElement('button');label.textContent=names[k]+' · '+(duration(k)/1000)+'s · Level '+level+'/5';btn.textContent=level>=5?'MAX':cost+' coins';btn.disabled=level>=5||profile.coins<cost;btn.onclick=()=>{if(profile.coins>=cost&&profile.levels[k]<5){profile.coins-=cost;profile.levels[k]++;saveProfile();renderShop();updateDisplay();}};row.append(label,btn);list.append(row);}}
+  function toggleShop(){const now=performance.now();shopOpen=!shopOpen;document.querySelector('#shop').hidden=!shopOpen;if(shopOpen){pausedAt=now;renderShop();}else{const gap=now-pausedAt;for(const k of Object.keys(boosts))if(boosts[k]>pausedAt)boosts[k]+=gap;if(jumping)jumpStart+=gap;if(hopActive)hopStart+=gap;if(phase==='crashed')resumeAt+=gap;if(feedbackUntil>pausedAt)feedbackUntil+=gap;nextInteger+=gap;for(const p of powerups)if(p.previewUntil)p.previewUntil+=gap;prev=now;if(phase==='waiting')showStart(document.querySelector('#menuTitle').textContent==='Run complete');}}
+  let boosts={rocket:0,board:0,shoes:0}, powerups=[], cameraElevation=0;
+  let baseElevation=0, supportId=null, distanceScore=0, highScore=0, runDistance=0, nextHud=0;
+  let jumpStart=-Infinity, jumping=false;
+  const speed=(now=performance.now())=>(boosts.rocket>now?ROCKET_SPEED:boosts.board>now?BOARD_SPEED:BASE_SPEED)*pace;
+  const blockLength=()=>SOLID_BLOCK_LENGTH;
+  function jumpHeight(now){
+    if(!jumping)return 0;
+    const elapsed=now-jumpStart;
+    if(elapsed>=JUMP_DURATION){jumping=false;return 0;}
+    const height=boosts.shoes>now?SHOES_JUMP_HEIGHT:JUMP_HEIGHT;
+    return height*Math.sin(Math.PI*elapsed/JUMP_DURATION);
+  }
+  // All props share one height model: physical height minus the camera base
+  // elevation, projected using the same perspective as the rail.
+  function sceneY(distance,elevation=0){
+    return projectY(distance)+(cameraElevation-elevation)*projectedDepth(distance);
+  }
+  function liveBoost(now){return boosts.rocket>now?'ROCKET':boosts.board>now?'BOARD':boosts.shoes>now?'SHOES':'NORMAL';}
+  function activateBoost(kind,now){
+    boosts[kind]=now+duration(kind);
+    if(kind==='rocket')boosts.board=0;
+    setStatus(({rocket:'Rocket! Flying above the rails at 72.',board:'Skateboard! Grind speed 48.',shoes:'Super shoes! Higher jumps.'})[kind]);
+    updateDisplay();
+  }
+  let initial=null,phase='playing',resumeAt=0;
+  let wins=0,runWins=0,runCoins=0,encounters=0,collisions=0,coinsCollected=0,message='',spawnedRows=0;
+  function updateDisplay(){
+    count.textContent=`Score ${distanceScore}\nCoins ${runCoins} · Bank ${profile.coins}\nDistance ${Math.floor(runDistance/100)}\nBest ${highScore}`;
+    const now=performance.now();
+    const boost=document.querySelector('#boostLabel');
+    if(boost){
+      const active=['rocket','board','shoes'].filter(k=>boosts[k]>now)
+        .map(k=>`${({rocket:'ROCKET',board:'BOARD',shoes:'JUMP'})[k]} ${((boosts[k]-now)/1000).toFixed(1)}s`);
+      boost.textContent=active.length?active.join(' | '):'No active boost';
+    }
+    for(const name of ['rocket','board','shoes']){
+      const el=document.querySelector('#timer-'+name);
+      if(!el)continue;
+      const remaining=Math.max(0,boosts[name]-now);
+      el.textContent=remaining?`${(remaining/1000).toFixed(1)}s`:'—';
+      el.style.opacity=remaining?'1':'.5';
+      const bar=document.querySelector('#bar-'+name);
+      if(bar)bar.style.width=`${(100*remaining/duration(name)).toFixed(1)}%`;
+    }
+document.querySelector('#challenge').textContent=challenge?`Rocket · ${challenge.tries} tries`:'Collect a mystery box · Earn a rocket';
+document.querySelector('#target').textContent=challenge?`${signed(challenge.start)} → ${challenge.goal.label}`:'?';
+}
+  function setStatus(text){message=text;status.textContent=text;}
+function reset(){document.querySelector('.hud').classList.remove('show-feedback');feedbackUntil=0;document.querySelector('#answerFeedback').hidden=true;document.querySelector('#upcoming').hidden=true;adjustment=0;streak=0;challenge=null;nextInteger=0;integerSerial=0;lane=1;playerX=laneCenter(lane);cameraWorldX=playerX-W/2;
+    hopActive=false;hopStart=-Infinity;hopOriginX=playerX;hopDestinationX=playerX;hopLift=0;hopRotation=0;
+    rows=[];coins=[];powerups=[];scroll=0;spawnedRows=0;phase='playing';jumping=false;jumpStart=-Infinity;
+    boosts={rocket:0,board:0,shoes:0};cameraElevation=0;baseElevation=0;supportId=null;
+    runDistance=0;distanceScore=0;runWins=0;runCoins=0;nextHud=0;
+    nextSpawnDistance=FIRST_ROW_DISTANCE;
+    while(nextSpawnDistance<SPAWN_DISTANCE)spawnRow(nextSpawnDistance);
+setStatus('Collect a mystery box to unlock a boost.');updateDisplay();}
+  const OBSTACLE_GAP=2400; // world units between *physical envelopes*
+  const MOTION_BUFFER=2400; // moving platforms still respect a visible separation
+  function rowEnvelope(row){
+    const hasBlock=row.kind==='block';
+    const hasRamp=hasBlock&&row.slots.some(slot=>slot?.ramp);
+    return {start:row.distance-(hasRamp?RAMP_LENGTH:0),
+      end:row.distance+(hasBlock?SOLID_BLOCK_LENGTH:0)};
+  }
+  function laneOccupied(laneIndex,atDistance,exceptId=null){
+    return rows.some(row=>row.id!==exceptId&&row.slots[laneIndex]&&
+      row.slots[laneIndex].kind!=='gate'&&
+      atDistance>=rowEnvelope(row).start-120&&atDistance<=rowEnvelope(row).end+120);
+  }
+  function moveUnreachablePickups(newRow){
+    // A later spawned block may cover a previous coin trail or pickup.
+    // Ground pickups must never appear inside a solid platform or its ramp.
+    const occupiedLanes=newRow.slots.map((slot,i)=>slot?.kind==='block'?i:-1).filter(i=>i>=0);
+    if(!occupiedLanes.length)return;
+    const envelope=rowEnvelope(newRow);
+    const relocate=pickup=>{
+      if(pickup.kind==='integer'&&performance.now()<pickup.previewUntil)return;
+      if(!occupiedLanes.includes(pickup.lane)||pickup.distance<envelope.start-100||
+         pickup.distance>envelope.end+100||pickup.elevation>PLATFORM_HEIGHT*.25)return;
+      const alternatives=shuffle([0,1,2].filter(i=>!occupiedLanes.includes(i)&&
+        !laneOccupied(i,pickup.distance,newRow.id)));
+      if(alternatives.length)pickup.lane=alternatives[0];else if(pickup.kind==='integer'){pickup.distance+=700;}else pickup.used=true;
+    };
+    coins.forEach(relocate);powerups.forEach(relocate);
+  }
+  function spawnRow(distance){
+    // Reserve the entire physical length of trains and ramps, not just their
+    // reference point. Encounters cannot be embedded inside the prior one.
+    const roll=Math.random();
+    const kind=roll<.58?'block':roll<.84?'fence':'coins';
+    const occupied=shuffle([0,1,2]).slice(0,kind==='block'?1:rand(1,2));
+    const slots=Array(LANES).fill(null);
+    if(kind==='block'){
+      // More trains than before. Stationary is most common; incoming is rare.
+      const motionRoll=Math.random();
+      let motion=motionRoll<.64?'static':motionRoll<.89?'slow':'incoming';
+      const lead=occupied[0];
+      const ramp=Math.random()<.53;
+      if(ramp)motion='static'; // moving ramps are intentionally disabled
+      slots[lead]={kind:'block',ramp,motion};
+      // Two neighboring, stationary platforms create a possible upper route.
+      if(Math.random()<.43){
+        const adjacent=[lead-1,lead+1].filter(i=>i>=0&&i<LANES);
+        const neighbor=adjacent[rand(0,adjacent.length-1)];
+        slots[neighbor]={kind:'block',ramp:false,motion};
+      }
+    }else if(kind==='fence'){
+      occupied.forEach(i=>slots[i]={kind:'fence'});
+    }
+    const hasRamp=slots.some(slot=>slot?.ramp);
+    const leadIn=hasRamp?RAMP_LENGTH:0;
+    // Protect a global sightline gap: avoid a hidden hurdle immediately
+    // after a train, including when the player has switched rails.
+    const latestEnd=rows.reduce((max,row)=>Math.max(max,rowEnvelope(row).end),-Infinity);
+    if(Number.isFinite(latestEnd))distance=Math.max(distance,latestEnd+OBSTACLE_GAP+leadIn);
+    const row={id:++spawnedRows,distance,slots,used:false,kind};
+    rows.push(row);
+    moveUnreachablePickups(row);
+    if(kind==='block'){
+      const track=occupied[0],slot=slots[track];
+      if(slot.ramp){
+        for(let k=0;k<9;k++){
+          const d=k<5?distance-RAMP_LENGTH+k*RAMP_LENGTH/4:
+            distance+(k-4)*SOLID_BLOCK_LENGTH/5;
+          const elevation=k<5?PLATFORM_HEIGHT*k/4:PLATFORM_HEIGHT;
+          coins.push({distance:d,lane:track,elevation,used:false,parentId:row.id});
+        }
+      }else{
+        const safe=[0,1,2].filter(i=>!slots[i]&&!laneOccupied(i,distance+420,row.id));
+        if(safe.length){
+          const coinLane=safe[rand(0,safe.length-1)];
+          for(let k=0;k<7;k++)coins.push({distance:distance+170+k*150,lane:coinLane,elevation:0,used:false});
+        }
+      }
+    }else{
+      const possible=[0,1,2].filter(i=>(!slots[i]||kind==='math')&&
+        !laneOccupied(i,distance+330,row.id));
+      if(possible.length){
+        const coinLane=possible[rand(0,possible.length-1)],count=rand(5,8);
+        for(let i=0;i<count;i++)coins.push({distance:distance+190+i*155,lane:coinLane,elevation:0,used:false});
+      }
+    }
+    if(spawnedRows%2===0&&!challenge&&!powerups.some(p=>p.kind==='box'&&!p.used)){
+ const at=distance+850;const free=shuffle([0,1,2].filter(i=>!laneOccupied(i,at)&&!powerups.some(p=>p.lane===i&&Math.abs(p.distance-at)<500)));
+ if(free.length)powerups.push({distance:at,lane:free[0],kind:'box',used:false,elevation:0});}
+    if(spawnedRows%8===5){const at=distance+1100;const free=shuffle([0,1,2].filter(i=>!laneOccupied(i,at)&&!powerups.some(p=>!p.used&&p.lane===i&&Math.abs(p.distance-at)<650)));if(free.length)powerups.push({distance:at,lane:free[0],kind:Math.random()<.5?'board':'shoes',used:false,elevation:0});}
+    // Busy remains dense in *decisions*, with a real occupied-space gap.
+    nextSpawnDistance=distance+rowSpacing()+(kind==='block'?SOLID_BLOCK_LENGTH:0);
+  }
+  function collision(){
+    collisions++;highScore=Math.max(highScore,distanceScore);phase='crashed';resumeAt=performance.now()+800;
+    setStatus('Crash! Ready for another run?');updateDisplay();
+  }
+  function seeded(n){
+    const x=Math.sin(n*127.1+311.7)*43758.5453123;
+    return x-Math.floor(x);
+  }
+  const BUILDING_COLORS=['#f59e0b','#fb7185','#f97316','#eab308','#22c55e','#38bdf8','#a78bfa'];
+  function drawSkyAndBackground(){
+    // Background layer: fixed, never scrolls with the track.
+    ctx.fillStyle='#142638';ctx.fillRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,HORIZON+120);
+    const palettes=[['#15213a','#56607c','#c4b5ba'],['#102b41','#4c7682','#a1c1ba'],['#342044','#665977','#cf9a95']];
+    const palette=palettes[Math.floor(runDistance/21000)%palettes.length];
+    sky.addColorStop(0,palette[0]);
+    sky.addColorStop(.55,palette[1]);
+    sky.addColorStop(1,palette[2]);
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,HORIZON+140);
+    // A distant soft silhouette, deliberately much less vivid than nearby buildings.
+    ctx.fillStyle='#7c8395';
+    for(let i=0;i<20;i++){
+      const x=i*35-8,h=24+(i*17%41);
+      ctx.fillRect(x,HORIZON-h,33,h+12);
+    }
+    ctx.fillStyle='#244353';ctx.fillRect(0,HORIZON,W,ROAD_BOTTOM-HORIZON+8);
+  }
+  function getBuildings(){
+    const spacing=430,first=spacing-(scroll%spacing),baseIndex=Math.floor(scroll/spacing);
+    const buildings=[];
+    for(let j=Math.ceil(SPAWN_DISTANCE/spacing);j>=-2;j--){
+      const distance=first+j*spacing;
+      if(distance>SPAWN_DISTANCE||distance<EXIT_DISTANCE-130)continue;
+      const buildingId=baseIndex+j;
+      for(const side of [-1,1])buildings.push({distance,buildingId,side});
+    }
+    return buildings;
+  }
+  function drawBuilding({distance:d,buildingId,side}){
+    const info=cameraRail(d),depth=info.depth,y=sceneY(d);
+    const salt=buildingId*2+(side<0?0:1);
+        const r1=seeded(salt+11),r2=seeded(salt+47),r3=seeded(salt+113);
+        // Shared player-based world size. Buildings stand 8–16 player heights
+        // and are set back from the track. Near buildings intentionally
+        // extend beyond the top of the screen like city streets.
+        const width=PLAYER_UNIT*(2+2*r1)*depth;
+        const height=PLAYER_UNIT*(12+10*r2)*depth;
+        const extra=PLAYER_UNIT*.34*depth;
+        const gap=PLAYER_UNIT*(1.25+.65*r3)*depth;
+        // Silhouette is positioned beyond the respective track edge.
+        const nearEdge=side<0?info.left-gap:info.left+info.width+gap;
+        const bx=side<0?nearEdge-width:nearEdge;
+        const top=y-height;
+        const faceColor=BUILDING_COLORS[Math.floor(r3*BUILDING_COLORS.length)];
+        ctx.save();
+        // Fog on buildings becomes transparent at spawn, solid near the player.
+        ctx.globalAlpha=clamp((SPAWN_DISTANCE-d)/1150,0,1);
+        ctx.fillStyle=faceColor;
+        ctx.fillRect(bx,top,width,height);
+        ctx.fillStyle='rgba(0,0,0,0.25)';
+        ctx.beginPath();
+        if(side<0){
+          ctx.moveTo(bx+width,top);ctx.lineTo(bx+width+extra,top-extra*.65);
+          ctx.lineTo(bx+width+extra,y-extra*.65);ctx.lineTo(bx+width,y);
+        }else{
+          ctx.moveTo(bx,top);ctx.lineTo(bx-extra,top-extra*.65);
+          ctx.lineTo(bx-extra,y-extra*.65);ctx.lineTo(bx,y);
+        }
+        ctx.closePath();ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,0.20)';
+        ctx.beginPath();ctx.moveTo(bx,top);ctx.lineTo(bx+width,top);
+        ctx.lineTo(bx+width+extra*.4,top-extra*.65);ctx.lineTo(bx+extra*.4,top-extra*.65);
+        ctx.closePath();ctx.fill();
+        if(depth>.30){
+          ctx.fillStyle='rgba(255,248,220,0.43)';
+          for(let c=1;c<=2;c++)for(let row=1;row<=3;row++){
+            const ww=Math.max(3,width*.12),wh=Math.max(3,height*.085);
+            ctx.fillRect(bx+c*width/3-ww/2,top+row*height/4-wh/2,ww,wh);
+          }
+        }
+        ctx.restore();
+  }
+  function drawTrackWalls(){
+    // Legacy name retained so the rest of the file does not need structural changes.
+    // The canyon walls are replaced by world-space buildings drawn separately.
+  }
+  function drawRoad(){
+    // Three exposed grind rails: thin raised beams, no wide lane decks.
+    // Scrolling cross ties remain as future support/animation markers.
+    const segments=145, nearEnd=-470;
+    for(let i=0;i<LANES;i++){
+      // Draw a narrow beam instead of a lane-wide platform. Keep all geometry
+      // in world space so the camera translates the entire path as one.
+      for(let j=segments-1;j>=0;j--){
+        const farD=nearEnd+(SPAWN_DISTANCE-nearEnd)*(j+1)/segments;
+        const nearD=nearEnd+(SPAWN_DISTANCE-nearEnd)*j/segments;
+        const f=cameraRail(farD), n=cameraRail(nearD);
+        f.y=sceneY(farD);n.y=sceneY(nearD);
+        const fm=f.left+(i+.5)*f.width/LANES;
+        const nm=n.left+(i+.5)*n.width/LANES;
+        const fw=Math.max(1.1,10*f.depth),nw=Math.max(1.1,10*n.depth);
+        // Rail sidewall under the glowing running surface.
+        ctx.fillStyle='#102334';ctx.beginPath();
+        ctx.moveTo(fm-fw,f.y);ctx.lineTo(fm+fw,f.y);
+        ctx.lineTo(nm+nw,n.y+Math.max(2,10*n.depth));
+        ctx.lineTo(nm-nw,n.y+Math.max(2,10*n.depth));
+        ctx.closePath();ctx.fill();
+        ctx.fillStyle='#256077';ctx.beginPath();
+        ctx.moveTo(fm-fw,f.y);ctx.lineTo(fm+fw,f.y);
+        ctx.lineTo(nm+nw,n.y);ctx.lineTo(nm-nw,n.y);
+        ctx.closePath();ctx.fill();
+      }
+      ctx.beginPath();
+      for(let j=0;j<=segments;j++){
+        const d=SPAWN_DISTANCE-(SPAWN_DISTANCE-nearEnd)*j/segments;
+        const r=cameraRail(d),mid=r.left+(i+.5)*r.width/LANES;
+        r.y=sceneY(d);
+        if(j===0)ctx.moveTo(mid,r.y);else ctx.lineTo(mid,r.y);
+      }
+      ctx.strokeStyle='#73eeff';ctx.lineWidth=3.4;ctx.stroke();
+    }
+    // Moving luminous cross-marks suggest future support struts.
+    const period=240;
+    for(let d=period-(scroll%period);d<VISIBLE_DISTANCE;d+=period){
+      const r=cameraRail(d);r.y=sceneY(d);
+      if(r.y<HORIZON-15||r.y>ROAD_BOTTOM+135)continue;
+      ctx.strokeStyle=`rgba(171,243,255,${(.22+.5*clamp((SPAWN_DISTANCE-d)/900,0,1)).toFixed(2)})`;
+      ctx.lineWidth=1+5*r.depth;
+      for(let i=0;i<LANES;i++){
+        const mid=r.left+(i+.5)*r.width/LANES;
+        const tick=Math.max(4,21*r.depth);
+        ctx.beginPath();ctx.moveTo(mid-tick,r.y);ctx.lineTo(mid+tick,r.y);ctx.stroke();
+      }
+    }
+  }
+  function blockPoint(distance,laneIndex,edge,elevation){
+    const b=cameraRail(distance),lw=b.width/LANES,margin=6*b.depth;
+    return {x:b.left+(laneIndex+(edge==='right'?1:0))*lw+(edge==='right'?-margin:margin),
+      y:sceneY(distance,elevation),depth:b.depth};
+  }
+  function drawPlatform(row,slot,laneIndex){
+    const near=row.distance,far=near+SOLID_BLOCK_LENGTH;
+    if(near>SPAWN_DISTANCE||far<EXIT_DISTANCE)return;
+    const a=clamp(near,EXIT_DISTANCE,SPAWN_DISTANCE);
+    const b=clamp(far,EXIT_DISTANCE,SPAWN_DISTANCE);
+    if(b<=a)return;
+    const points=[];
+    const n=Math.max(5,Math.ceil((b-a)/150));
+    for(let j=0;j<=n;j++){
+      const d=b+(a-b)*j/n;
+      points.push({topL:blockPoint(d,laneIndex,'left',PLATFORM_HEIGHT),topR:blockPoint(d,laneIndex,'right',PLATFORM_HEIGHT),
+        lowR:blockPoint(d,laneIndex,'right',0)});
+    }
+    // A true roof surface, matching the actual traversable height.
+    ctx.fillStyle=slot.motion==='incoming'?'#e8793f':slot.motion==='slow'?'#eab85b':'#d6a347';
+    ctx.beginPath();points.forEach((q,j)=>{if(j===0)ctx.moveTo(q.topL.x,q.topL.y);else ctx.lineTo(q.topL.x,q.topL.y)});
+    for(let j=points.length-1;j>=0;j--)ctx.lineTo(points[j].topR.x,points[j].topR.y);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='#805b35';ctx.beginPath();points.forEach((q,j)=>{
+      if(j===0)ctx.moveTo(q.topR.x,q.topR.y);else ctx.lineTo(q.topR.x,q.topR.y);
+    });for(let j=points.length-1;j>=0;j--)ctx.lineTo(points[j].lowR.x,points[j].lowR.y);
+    ctx.closePath();ctx.fill();
+    if(near>=EXIT_DISTANCE){
+      const L=blockPoint(near,laneIndex,'left',PLATFORM_HEIGHT),R=blockPoint(near,laneIndex,'right',PLATFORM_HEIGHT);
+      const BL=blockPoint(near,laneIndex,'left',0),BR=blockPoint(near,laneIndex,'right',0);
+      ctx.fillStyle='#facc15';ctx.beginPath();ctx.moveTo(L.x,L.y);ctx.lineTo(R.x,R.y);
+      ctx.lineTo(BR.x,BR.y);ctx.lineTo(BL.x,BL.y);ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#6b481e';ctx.lineWidth=2*L.depth;ctx.stroke();
+    }
+    // Cyan top rail and roof stripes distinguish rideable platforms.
+    ctx.strokeStyle='#7dd3fc';ctx.lineWidth=3;ctx.beginPath();
+    points.forEach((q,j)=>{const x=(q.topL.x+q.topR.x)*.5,y=q.topL.y;
+      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    });ctx.stroke();
+    if(slot.ramp){
+      // A near-end ramp is reached BEFORE the solid train's front face.
+      const start=near-RAMP_LENGTH;
+      const end=near;
+      const rs=[];
+      for(let j=0;j<=9;j++){
+        const d=start+(end-start)*j/9;
+        const e=PLATFORM_HEIGHT*clamp((d-start)/RAMP_LENGTH,0,1);
+        rs.push({L:blockPoint(d,laneIndex,'left',e),R:blockPoint(d,laneIndex,'right',e)});
+      }
+      ctx.fillStyle='#20b49c';ctx.beginPath();rs.forEach((q,j)=>{
+        if(j===0)ctx.moveTo(q.L.x,q.L.y);else ctx.lineTo(q.L.x,q.L.y);
+      });for(let j=rs.length-1;j>=0;j--)ctx.lineTo(rs[j].R.x,rs[j].R.y);
+      ctx.closePath();ctx.fill();
+      ctx.strokeStyle='#a7fff0';ctx.lineWidth=2.7;ctx.beginPath();rs.forEach((q,j)=>{
+        const x=(q.L.x+q.R.x)*.5,y=q.L.y;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      });ctx.stroke();
+    }
+    if(slot.motion!=='static'){
+      const d=near+SOLID_BLOCK_LENGTH*.7;
+      if(d>EXIT_DISTANCE&&d<SPAWN_DISTANCE){
+        const l=blockPoint(d,laneIndex,'left',PLATFORM_HEIGHT);
+        ctx.fillStyle='#142638';ctx.font=`bold ${Math.max(9,22*l.depth)}px system-ui`;
+        ctx.textAlign='left';ctx.fillText(slot.motion==='incoming'?'⇣ FAST':'⇡ SLOW',l.x+4,l.y-5);
+      }
+    }
+  }
+  function drawPickup(p){
+    const d=p.distance,dep=projectedDepth(d),r=cameraRail(d);
+    const x=r.left+(p.lane+.5)*r.width/LANES,y=sceneY(d,p.elevation||0);
+    const radius=(p.kind?26:COIN_RADIUS)*(.28+.86*dep);
+if(p.kind==='integer'||p.kind==='box'){
+ const text=p.kind==='box'?'?':p.label;const w=Math.max(p.kind==='integer'?76:55,120*dep),h=Math.max(p.kind==='integer'?42:30,62*dep);
+ ctx.fillStyle=p.kind==='box'?'#22d3ee':'#c4b5fd';ctx.fillRect(x-w/2,y-h/2,w,h);ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeRect(x-w/2,y-h/2,w,h);ctx.fillStyle='#10172a';ctx.textAlign='center';ctx.font=`bold ${Math.max(p.kind==='integer'?24:19,32*dep)}px system-ui`;ctx.fillText(text,x,y+5,w-4);
+ }else if(p.kind==='board'||p.kind==='shoes'){const w=Math.max(48,90*dep),h=Math.max(30,55*dep);ctx.fillStyle=p.kind==='board'?'#fbbf24':'#4ade80';ctx.fillRect(x-w/2,y-h/2,w,h);ctx.strokeStyle='white';ctx.strokeRect(x-w/2,y-h/2,w,h);ctx.fillStyle='#102030';ctx.textAlign='center';ctx.font=`bold ${Math.max(13,23*dep)}px system-ui`;ctx.fillText(p.kind==='board'?'SPEED':'JUMP',x,y+5,w-4);
+ }else{
+      ctx.fillStyle='#f59e0b';ctx.beginPath();ctx.arc(x,y,radius+Math.max(1,3*dep),0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=COLORS.coin;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#fff5b9';ctx.lineWidth=Math.max(1,2*dep);
+      ctx.beginPath();ctx.arc(x,y,radius*.67,0,Math.PI*2);ctx.stroke();
+    }
+  }
+  function draw(){
+    drawSkyAndBackground();  // far backdrop stays stationary
+    // Road and all scene props are projected relative to the SAME world camera.
+    // No translate(canvas) operation that shifts foreground and horizon equally.
+    ctx.save();
+    drawRoad();
+    // Draw far objects first. Objects continue beneath the player until offscreen.
+    ctx.save();ctx.beginPath();ctx.rect(-W,-H,W*3,ROAD_BOTTOM+H+170);ctx.clip();
+    const visible=[];
+    for(const row of rows)if(!row.used && row.distance<VISIBLE_DISTANCE &&
+      (row.kind==='block'?row.distance+blockLength()>EXIT_DISTANCE:row.distance>EXIT_DISTANCE))
+      visible.push({distance:row.distance+(row.kind==='block'?SOLID_BLOCK_LENGTH*.45:0),row});
+    for(const coin of coins)if(!coin.used && coin.distance>EXIT_DISTANCE&&coin.distance<VISIBLE_DISTANCE)visible.push({distance:coin.distance,coin});
+    for(const pickup of powerups)if(!pickup.used&&pickup.distance>EXIT_DISTANCE&&pickup.distance<VISIBLE_DISTANCE)visible.push({distance:pickup.distance,pickup});
+    for(const building of getBuildings())visible.push({distance:building.distance,building});
+    visible.sort((a,b)=>b.distance-a.distance);
+    for(const item of visible){
+      if(item.building){drawBuilding(item.building);continue;}
+      // Smoothly reveal items as they come out of the fog at the far bend.
+      // No sudden appearance at the world spawn boundary.
+      ctx.save();
+      ctx.globalAlpha=clamp((SPAWN_DISTANCE-item.distance)/850,0,1);
+      const d=item.row?item.row.distance:item.distance;
+      const y=sceneY(d),depth=projectedDepth(d);
+      if(item.row){
+        const road=cameraRail(item.distance),laneWidth=road.width/LANES;
+        item.row.slots.forEach((slot,i)=>{
+          if(!slot)return;
+          const pad=Math.max(2,13*depth),h=PLAYER_UNIT*depth;
+          const x=road.left+i*laneWidth+pad,w=laneWidth-2*pad;
+          if(slot.kind==='fence'){
+            // One lane wide, roughly 0.8 player-heights tall in world space.
+            const fenceHeight=PLAYER_UNIT*.82*depth;
+            const postW=Math.max(3,PLAYER_UNIT*.09*depth);
+            const railH=Math.max(4,PLAYER_UNIT*.12*depth);
+            ctx.fillStyle='#d97706';
+            ctx.fillRect(x+2,y-fenceHeight,postW,fenceHeight);
+            ctx.fillRect(x+w-postW-2,y-fenceHeight,postW,fenceHeight);
+            ctx.fillStyle=COLORS.obstacle;
+            ctx.fillRect(x+2,y-fenceHeight*.9,w-4,railH);
+            ctx.fillRect(x+2,y-fenceHeight*.42,w-4,railH*.8);
+            ctx.strokeStyle='#fef08a';ctx.lineWidth=Math.max(1,2*depth);
+            ctx.strokeRect(x+2,y-fenceHeight*.9,w-4,railH);
+          }else if(slot.kind==='block'){
+            drawPlatform(item.row,slot,i);
+          }else if(slot.kind==='math'){
+          }
+        });
+      }else{
+        if(item.pickup?.kind!=='integer'||item.pickup.entered)drawPickup(item.coin||item.pickup);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.restore(); // end world-scene layer
+    // Atmospheric distance haze softens the crest and lets content fade in.
+    const fog=ctx.createLinearGradient(0,HORIZON-90,0,HORIZON+195);
+    fog.addColorStop(0,'rgba(169,171,193,0)');
+    fog.addColorStop(.35,'rgba(169,171,193,0.42)');
+    fog.addColorStop(.65,'rgba(169,171,193,0.18)');
+    fog.addColorStop(1,'rgba(169,171,193,0)');
+    ctx.fillStyle=fog;ctx.fillRect(0,HORIZON-90,W,285);
+    const now=performance.now(),height=jumpHeight(now);
+    // Grinding is smooth: no running bob, no stride vibration, no hop on
+    // lane changes. Normal jump still raises ONLY the player, not the camera.
+    const dx=laneCenter(lane)-playerX;
+    const nowRocket=boosts.rocket>now;
+    const flightElevation=nowRocket?PLATFORM_HEIGHT*2.4:baseElevation;
+    const playerScreenY=PLAYER_Y-(flightElevation-cameraElevation)-height-hopLift;
+    const lean=clamp(dx/150,-1,1)*.19;
+    ctx.fillStyle='#02061788';ctx.beginPath();ctx.ellipse(W/2,PLAYER_Y+29-(baseElevation-cameraElevation),31,8,0,0,Math.PI*2);ctx.fill();
+    ctx.save();ctx.translate(W/2,playerScreenY);ctx.rotate(lean+hopRotation);
+    ctx.scale(1.55,1.55); // Bigger, closer behind-the-runner silhouette.
+    // Rear-view grinder: stable stance with both feet planted on the rail.
+    ctx.strokeStyle='#111827';ctx.lineWidth=7;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(-9,16);ctx.lineTo(-10,29);
+    ctx.moveTo(9,16);ctx.lineTo(10,29);ctx.stroke();
+    ctx.strokeStyle='#93c5fd';ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(-15,33);ctx.lineTo(15,33);ctx.stroke();
+    if(boosts.rocket>now){
+      ctx.fillStyle='#fb7185';ctx.beginPath();ctx.moveTo(-12,19);ctx.lineTo(-5,53);ctx.lineTo(0,20);ctx.fill();
+      ctx.beginPath();ctx.moveTo(5,19);ctx.lineTo(12,53);ctx.lineTo(16,20);ctx.fill();
+    }
+    if(boosts.board>now){ctx.strokeStyle='#67e8f9';ctx.lineWidth=7;
+      ctx.beginPath();ctx.moveTo(-24,36);ctx.lineTo(24,36);ctx.stroke();}
+    if(boosts.shoes>now){ctx.fillStyle='#c4b5fd';ctx.fillRect(-17,28,13,8);ctx.fillRect(6,28,13,8);}
+    ctx.fillStyle='#fb923c';ctx.beginPath();ctx.rect(-15,-8,30,27);ctx.fill();
+    ctx.fillStyle='#64748b';ctx.fillRect(-12,-4,24,12);
+    ctx.fillStyle='#f5c19d';ctx.beginPath();ctx.arc(0,-19,14,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#172033';ctx.beginPath();ctx.arc(0,-25,14,Math.PI,2*Math.PI);ctx.lineTo(14,-23);ctx.fill();
+    ctx.restore();
+    if(phase!=='playing'){
+      ctx.fillStyle='#020617dc';ctx.fillRect(0,HORIZON+240,W,96);
+      ctx.fillStyle='white';ctx.font='bold 22px system-ui';ctx.textAlign='center';
+      ctx.fillText(message,W/2,HORIZON+294);
+    }
+  }
+  function update(now,dt){
+    hopLift=0;hopRotation=0;
+    if(hopActive){
+      const duration=laneStyle==='flip'?FLIP_DURATION:LANE_HOP_DURATION;
+      const t=clamp((now-hopStart)/duration,0,1);
+      const eased=t*t*(3-2*t);
+      playerX=hopOriginX+(hopDestinationX-hopOriginX)*eased;
+      if(laneStyle==='flip'&&boosts.rocket<=now){
+        const sign=Math.sign(hopDestinationX-hopOriginX)||1;
+        hopLift=36*Math.sin(Math.PI*t);
+        hopRotation=sign*2*Math.PI*t;
+      }
+      if(t>=1){playerX=hopDestinationX;hopActive=false;hopLift=0;hopRotation=0;}
+    }else playerX=laneCenter(lane);
+    cameraWorldX=playerX-W/2;
+    if(phase!=='playing'){
+      if(phase==='crashed'&&now>=resumeAt)showStart(true);
+      return;
+    }
+    const rocket=boosts.rocket>now;
+    const step=speed(now)*dt;
+    scroll+=step;
+    runDistance+=step;
+    distanceScore=Math.floor(runDistance/40)+runCoins*10+runWins*250;
+    nextSpawnDistance-=step;
+    // A train can approach at a different RELATIVE speed than the rails.
+    const rowSteps=new Map();
+    let occupiedUntil=-Infinity;
+    for(const row of [...rows].sort((a,b)=>a.distance-b.distance)){
+      const slot=row.slots.find(q=>q?.kind==='block');
+      const relative=slot?.motion==='incoming'?17:slot?.motion==='slow'?-13:0;
+      const proposed=row.distance-(step+relative*dt);
+      const rampOffset=slot?.ramp?RAMP_LENGTH:0;
+      // Same-track traffic never tunnels through trains, gates, or hurdles.
+      // A faster train slows to match the one ahead if the gap closes.
+      const allowed=Number.isFinite(occupiedUntil)?
+        Math.max(proposed,occupiedUntil+MOTION_BUFFER+rampOffset):proposed;
+      row.before=row.distance;
+      row.distance=allowed;
+      const delta=row.before-row.distance;
+      rowSteps.set(row.id,delta);
+      occupiedUntil=rowEnvelope(row).end;
+    }
+    // Ground and roof are persistent SUPPORT heights. A normal jump is
+    // independent of the support and remains usable on a rooftop.
+    let surface=0,standingOn=null;
+    if(!rocket){
+      for(const row of rows){
+        const slot=row.slots[lane];
+        if(slot?.kind!=='block')continue;
+        const front=row.distance+SOLID_BLOCK_LENGTH;
+        const rampStart=row.distance-RAMP_LENGTH;
+        if(slot.ramp&&row.distance>=0&&rampStart<=0){
+          // Approach ramp: ride from the ground to the roof without jumping.
+          const progress=clamp((RAMP_LENGTH-row.distance)/RAMP_LENGTH,0,1);
+          const elevation=progress*PLATFORM_HEIGHT;
+          if(elevation>surface){surface=elevation;standingOn=row.id;}
+        }
+        if(row.distance<=0&&front>=0){
+          const onExistingRoof=baseElevation>=PLATFORM_HEIGHT-25 &&
+            (supportId!==null || baseElevation===PLATFORM_HEIGHT);
+          const feet=baseElevation+jumpHeight(now);
+          const jumpCanLand=jumping&&feet>=PLATFORM_HEIGHT-15;
+          if(onExistingRoof||jumpCanLand){
+            surface=PLATFORM_HEIGHT;standingOn=row.id;
+            // Keep jump active when already on a roof. An ascending super jump
+            // from below may land on the roof only on descent.
+            if(jumpCanLand&&!onExistingRoof){
+              const jumpProgress=(now-jumpStart)/JUMP_DURATION;
+              if(jumpProgress>=.5){jumping=false;jumpStart=-Infinity;}
+            }
+          }else if(feet<PLATFORM_HEIGHT-25){
+            collision();return;
+          }
+        }
+      }
+    }
+    if(rocket){surface=PLATFORM_HEIGHT*2.4;standingOn='rocket';}
+    if(standingOn!==null){
+      baseElevation=surface;
+      supportId=standingOn;
+    }else{
+      // Ride until the actual roof ends, then drop down; a lane change
+      // never silently changes between the upper and ground levels.
+      baseElevation=Math.max(0,baseElevation-18*dt);
+      supportId=null;
+    }
+    const targetCameraElevation=rocket?PLATFORM_HEIGHT*2.15:baseElevation;
+    cameraElevation+=(targetCameraElevation-cameraElevation)*Math.min(1,.10*dt);
+    // Non-block hazards are checked only when crossing their actual position.
+    for(const row of rows){
+      if(row.used||row.kind==='block')continue;
+      if(row.before<0||row.distance>0)continue;
+      const slot=row.slots[lane];
+      if(!slot)continue;
+      if(rocket||baseElevation>PLAYER_UNIT*.7)continue;
+      if(slot.kind==='fence'){
+        if(jumpHeight(now)>55){setStatus('Cleared the hurdle!');continue;}
+        collision();return;
+      }
+    }
+    // Coins and power-ups use lane + elevation, not lane alone.
+    for(const coin of coins){
+      const before=coin.distance;
+      coin.distance-=coin.parentId?(rowSteps.get(coin.parentId)||step):step;
+      const physicalHeight=rocket?PLATFORM_HEIGHT*2.4:baseElevation+jumpHeight(now);
+      if(!coin.used&&before>=0&&coin.distance<=0&&lane===coin.lane&&
+         Math.abs(coin.elevation-physicalHeight)<85){
+        coin.used=true;coinsCollected++;runCoins++;profile.coins++;saveProfile();
+      }
+    }
+    for(const pickup of powerups){
+      if(pickup.kind==='integer'&&now<pickup.previewUntil)continue;
+      if(pickup.kind==='integer'&&!pickup.entered){const free=shuffle([0,1,2]).filter(i=>!laneOccupied(i,pickup.distance));if(!free.length)continue;pickup.lane=free[0];pickup.entered=true;}
+      const before=pickup.distance;pickup.distance-=step;
+      if(pickup.kind==='integer'&&before>=0&&pickup.distance<=0)nextInteger=now+integerGap*1000;
+      if(!pickup.used&&before>=0&&pickup.distance<=0&&pickup.lane===lane&&
+         Math.abs(baseElevation-(pickup.elevation||0))<90&&!rocket){
+        pickup.used=true;if(pickup.kind==='box')openBox();else if(pickup.kind==='integer')collectInteger(pickup,now);else activateBoost(pickup.kind,now);
+      }
+    }
+    rows=rows.filter(r=>r.kind==='block'?r.distance+SOLID_BLOCK_LENGTH>EXIT_DISTANCE:r.distance>EXIT_DISTANCE);
+    coins=coins.filter(c=>!c.used&&c.distance>EXIT_DISTANCE);
+    powerups=powerups.filter(p=>!p.used&&p.distance>EXIT_DISTANCE);
+    while(nextSpawnDistance<SPAWN_DISTANCE)spawnRow(nextSpawnDistance);
+spawnInteger();
+    if(now>=nextHud){nextHud=now+140;updateDisplay();}
+  }
+  let prev=0;
+  function frame(now){const dt=Math.min(2,(now-prev)/16.667||1);prev=now;if(shopOpen||phase==='waiting'){requestAnimationFrame(frame);return;}update(now,dt);draw();updateMathOverlay(now);requestAnimationFrame(frame);}
+document.addEventListener('keydown',e=>{if(!shopOpen&&phase==='waiting'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)startRun();return;}if(['ArrowLeft','a','A','ArrowRight','d','D','ArrowUp','w','W',' '].includes(e.key)){e.preventDefault();if(shopOpen||phase!=='playing')return;if(['ArrowLeft','a','A'].includes(e.key))changeLane(-1);else if(['ArrowRight','d','D'].includes(e.key))changeLane(1);else if(!jumping&&boosts.rocket<=performance.now()){jumping=true;jumpStart=performance.now();}}});
+document.querySelector('#shopButton').onclick=toggleShop;document.querySelector('#closeShop').onclick=toggleShop;function showStart(ended=false){highScore=Math.max(highScore,distanceScore);phase='waiting';document.querySelector('#menuTitle').textContent=ended?'Run complete':'Integer Runner';document.querySelector('#menuStats').textContent=(ended?`Last score: ${distanceScore}\nRun coins: ${runCoins}\n`:'')+`Best score: ${highScore}\nCoin balance: ${profile.coins}`;document.querySelector('#startMenu').hidden=false;document.querySelector('#closeShop').textContent='Back to menu';}
+function startRun(){if(shopOpen)return;document.querySelector('#startMenu').hidden=true;document.querySelector('#closeShop').textContent='Resume run';reset();prev=performance.now();}
+document.querySelector('#startRun').onclick=startRun;document.querySelector('#menuShop').onclick=toggleShop;document.querySelector('#restart').onclick=()=>showStart(true);reset();draw();showStart();requestAnimationFrame(frame);})();</script></body></html>
